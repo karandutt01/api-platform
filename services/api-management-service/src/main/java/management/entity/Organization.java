@@ -2,6 +2,8 @@ package management.entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(
         name = "organizations",
@@ -23,6 +25,9 @@ public class Organization {
 
     @Column(nullable = false, length = 100)
     private String slug;
+
+    @Column(name = "deleted_at")
+    private LocalDateTime deletedAt;
 
     public Organization() {
     }
@@ -49,5 +54,13 @@ public class Organization {
 
     public void setSlug(String slug) {
         this.slug = slug;
+    }
+
+    public LocalDateTime getDeletedAt() {
+        return deletedAt;
+    }
+
+    public void setDeletedAt(LocalDateTime deletedAt) {
+        this.deletedAt = deletedAt;
     }
 }
