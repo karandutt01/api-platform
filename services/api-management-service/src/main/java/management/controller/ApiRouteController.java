@@ -8,6 +8,8 @@ import management.service.ApiRouteService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/organizations")
 public class ApiRouteController {
@@ -23,5 +25,11 @@ public class ApiRouteController {
                                                    @Valid @RequestBody CreateApiRouteRequest request){
         ApiRouteResponse apiRouteResponse = apiRouteService.createRoute(organizationId, request);
         return ResponseEntity.ok(apiRouteResponse);
+    }
+
+    @GetMapping("/{organizationId}/routes")
+    public  ResponseEntity<List<ApiRoute>> getRoutesListing(@PathVariable Long organizationId){
+        List<ApiRoute> response = apiRouteService.getListing(organizationId);
+        return ResponseEntity.ok(response);
     }
 }
