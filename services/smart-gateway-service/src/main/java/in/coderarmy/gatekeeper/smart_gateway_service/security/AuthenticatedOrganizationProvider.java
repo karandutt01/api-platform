@@ -21,6 +21,7 @@ public class AuthenticatedOrganizationProvider {
 
     // This retrieves the organization ID from the already-validated JWT.
     Object organizationId = jwtAuth.getToken().getClaim("organizationId");
+    System.out.println("organizationId" + organizationId);
 
     if (!(organizationId instanceof Number id)) {
       throw new IllegalStateException("Valid organizationId claim is not available");
